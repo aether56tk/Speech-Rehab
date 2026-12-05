@@ -420,7 +420,8 @@ function importBackup(){
 function exportResponsesCsv(){
  const rows=[['Date','Client','Activity','Response','Prompt level','Trials','Notes']];
  db.responses.forEach(r=>rows.push([r.date,clientName(r.clientId),r.activity,r.response,r.prompt,r.trials,r.notes]));
- const csvCell=value=>{let text=String(value??'');if(/^[\\s]*[=+\\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'};\n const csv=rows.map(row=>row.map(csvCell).join(',')).join('\\r\\n');
+ const csvCell=value=>{let text=String(value??'');if(/^[\s]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'}; 
+ const csv=rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  downloadFile('speech-rehab-responses-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');
  showNotice('Response CSV downloaded.');
 }
