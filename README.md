@@ -25,7 +25,7 @@ If GitHub Pages is enabled: https://aether56tk.github.io/Speech-Rehab/
 - Cloud sync status and sign-out
 
 ## Run without Android Studio
-Open the GitHub Pages URL in a browser. For local testing, serve the repository root through any static HTTP server. The app now uses Supabase Auth and a private `user_workspaces` row for signed-in accounts. Local storage is retained as a local cache, but cloud data is loaded after sign-in. Supabase project URL and publishable key are configured in `index.html`; publishable keys are intended for browser use when RLS is correctly configured. Never add a service-role or secret key to the frontend.
+Open the GitHub Pages URL in a browser. For local testing, serve the repository root through any static HTTP server. The app source includes Supabase Auth, a per-account `user_workspaces` record, a browser-local cache, and a separate clinic workspace. The browser key is a publishable key, not a secret; database grants and RLS must enforce access. The current SQL setup script contains defects identified in [AUDIT_REPORT.md](AUDIT_REPORT.md) and must not be applied to a live project. Use fictional data only until the schema and role permissions have been verified.
 
 ## Product boundary
 This is a rehabilitation management prototype, not an assessment, diagnostic, or autonomous treatment system. Goal/technique/activity recommendations are examples; a qualified clinician must review and individualize them. Use fictional data only until your clinic's privacy requirements and operational controls are reviewed. The app now has a separate clinic workspace module. Clinic records use role-based membership and per-client parent read access. Invitation tokens are generated in-app but must be shared manually with the invited email. The personal workspace and clinic records remain separate; existing personal demo data is not automatically migrated into clinic records. RLS restricts workspace rows to the signed-in account. This prototype is not a substitute for a full clinical-record compliance review.
@@ -37,6 +37,7 @@ This project uses a small, inspectable workflow inspired by gstack's separation 
 - [Architecture and engineering plan](ENGINEERING.md)
 - [Security and privacy notes](SECURITY.md)
 - [QA plan](QA.md)
+- [Security audit report](AUDIT_REPORT.md)
 - [Changelog](CHANGELOG.md)
 
 ## Publishing
