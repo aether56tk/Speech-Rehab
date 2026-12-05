@@ -19,7 +19,7 @@ If GitHub Pages is enabled: https://aether56tk.github.io/Speech-Rehab/
 - Private per-account cloud workspace with RLS
 - Clinic creation, role-based invitations for therapists/student clinicians/parents, and single-use invitation tokens
 - Clinic client records and therapy notes with explicit parent read-sharing
-- Clinic database tables and RLS policy setup in `supabase/setup.sql`
+- Clinic database policy and RPC draft in `supabase/setup.sql` (currently defective; do not apply to a live project)
 - Per-account cloud workspace sync with row-level security (RLS)
 - Profile creation on sign-up and a private workspace row per account
 - Cloud sync status and sign-out
@@ -28,7 +28,7 @@ If GitHub Pages is enabled: https://aether56tk.github.io/Speech-Rehab/
 Open the GitHub Pages URL in a browser. For local testing, serve the repository root through any static HTTP server. The app source includes Supabase Auth, a per-account `user_workspaces` record, a browser-local cache, and a separate clinic workspace. The browser key is a publishable key, not a secret; database grants and RLS must enforce access. The current SQL setup script contains defects identified in [AUDIT_REPORT.md](AUDIT_REPORT.md) and must not be applied to a live project. Use fictional data only until the schema and role permissions have been verified.
 
 ## Product boundary
-This is a rehabilitation management prototype, not an assessment, diagnostic, or autonomous treatment system. Goal/technique/activity recommendations are examples; a qualified clinician must review and individualize them. Use fictional data only until your clinic's privacy requirements and operational controls are reviewed. The app now has a separate clinic workspace module. Clinic records use role-based membership and per-client parent read access. Invitation tokens are generated in-app but must be shared manually with the invited email. The personal workspace and clinic records remain separate; existing personal demo data is not automatically migrated into clinic records. RLS restricts workspace rows to the signed-in account. This prototype is not a substitute for a full clinical-record compliance review.
+This is a rehabilitation management prototype, not an assessment, diagnostic, or autonomous treatment system. Goal/technique/activity recommendations are examples; a qualified clinician must review and individualize them. Use fictional data only until your clinic's privacy requirements and operational controls are reviewed. The source includes a separate clinic workspace module and role-oriented UI flows. The intended database model includes clinic memberships and per-client parent read access, but the current SQL setup is defective and deployed authorization has not been verified. Invitation tokens are generated in-app and must be shared manually with the invited email. The personal workspace and clinic records are separate in the UI; existing personal records are not automatically migrated into clinic records. Do not infer that role isolation is secure until database migrations and negative access tests pass. This prototype is not a substitute for a full clinical-record compliance review.
 
 ## Quality process
 This project uses a small, inspectable workflow inspired by gstack's separation of product planning, design review, engineering review, QA, and security review. It does not install or copy gstack runtime code.
@@ -41,7 +41,8 @@ This project uses a small, inspectable workflow inspired by gstack's separation 
 - [Changelog](CHANGELOG.md)
 
 ## Publishing
-Enable **Settings → Pages → Deploy from a branch → main → /(root)**. The `.github/workflows/pages.yml` workflow also publishes the static site on pushes to main when GitHub Pages is configured for GitHub Actions.
+
+The inspected repository currently contains a smoke-check workflow at `.github/workflows/smoke.yml`; it does not contain a Pages deployment workflow. Configure GitHub Pages under **Settings → Pages** and verify the deployment history and live URL before describing the site as deployed.
 
 ## Next milestones
 1. Add stable multi-record session templates and editing.
