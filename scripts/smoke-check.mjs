@@ -6,6 +6,14 @@ const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(scriptMatch, 'index.html should contain the application script');
 new Function(scriptMatch[1]);
 console.log('PASS: app JavaScript parses');
+const csvCellMatch = scriptMatch[1].match(/const csvCell=value=>\{[\s\S]*?\};/);
+assert.ok(csvCellMatch, 'CSV export should define a formula-safe cell encoder');
+const csvCell = new Function(csvCellMatch[0] + '; return csvCell;')();
+assert.equal(csvCell('=1+1'), `"'=1+1"`);
+assert.equal(csvCell('plain text'), `"plain text"`);
+assert.equal(csvCell('a"b'), `"a""b"`);
+console.log('PASS: CSV cell encoder neutralizes formula prefixes and quotes values');
+
 const clinicJs = readFileSync(new URL('../clinic.js', import.meta.url), 'utf8');
 new Function(clinicJs);
 for (const marker of ['function renderClinicTools', 'create_speech_rehab_invitation', 'accept_speech_rehab_invitation']) assert.ok(clinicJs.includes(marker), 'missing clinic contract: ' + marker);
@@ -37,6 +45,9 @@ const required = [
   'async function resendConfirmation()',
   'SUPABASE_PUBLISHABLE_KEY',
   "from('user_workspaces').upsert",
+  'esc(c.id)',
+  'esc(t.id)',
+  'const csvCell=value=>',
 ];
 for (const marker of required) assert.ok(html.includes(marker), 'missing app contract: ' + marker);
 console.log('PASS: backup, client profiles, session, response, diary, auth, and cloud-sync contracts are present');
