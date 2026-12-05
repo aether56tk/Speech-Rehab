@@ -6,7 +6,7 @@ const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(scriptMatch, 'index.html should contain the application script');
 new Function(scriptMatch[1]);
 console.log('PASS: app JavaScript parses');
-const csvCellMatch = scriptMatch[1].match(/const csvCell=value=>\\{[\\s\\S]*?\\};/);
+const csvCellMatch = scriptMatch[1].match(/const csvCell=value=>\{[\s\S]*?\};/);
 assert.ok(csvCellMatch, 'CSV export should define a formula-safe cell encoder');
 const csvCell = new Function(csvCellMatch[0] + '; return csvCell;')();
 assert.equal(csvCell('=1+1'), `"'=1+1"`);
