@@ -2,7 +2,7 @@
 
 **Audit branch:** `audit/speech-rehab-hardening`  
 **Baseline:** `main` at `c3c70a2ec7407ca0938ede76cfc35bd7d980d256`  
-**Scope:** source and repository configuration review. No live Supabase project was accessed or modified.
+**Scope:** source and repository configuration review plus read-only Supabase project discovery. No database queries or modifications were performed. The linked Supabase project metadata reports status `INACTIVE`, so its deployed schema could not be inspected.
 
 ## Executive summary
 
@@ -82,7 +82,7 @@ The README refers to a Pages workflow, but the inspected `.github/workflows` dir
 ## Verification status
 
 - Source inspected: yes.
-- SQL executed against Supabase: no.
+- Supabase project discovery: linked project `ClinicCraft` reported `INACTIVE`.\n- Database schema/migrations queried: no (project inactive).\n- SQL executed against Supabase: no.
 - Browser end-to-end tests: not run.
 - Role-isolation tests: not run.
 - GitHub Actions run on this branch: not yet observed.
